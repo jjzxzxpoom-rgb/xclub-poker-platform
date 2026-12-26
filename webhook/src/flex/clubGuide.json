@@ -1,0 +1,72 @@
+{
+  "type": "flex",
+  "altText": "🃏 วิธีดาวน์โหลดและเข้าคลับ VIP TABLE - PRO",
+  "contents": {
+    "type": "bubble",
+    "size": "mega",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "backgroundColor": "#0B241C",
+      "paddingAll": "20px",
+      "contents": [
+        {
+          "type": "text",
+          "text": "VIP TABLE - PRO",
+          "color": "#F5D77F",
+          "size": "xs",
+          "weight": "bold"
+        },
+        {
+          "type": "text",
+          "text": "🃏 วิธีเข้าร่วมคลับ",
+          "color": "#FFFFFF",
+          "size": "xl",
+          "weight": "bold",
+          "margin": "sm"
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "spacing": "md",
+      "paddingAll": "20px",
+      "contents": [
+        {
+          "type": "text",
+          "text": "แอดมินพร้อมดูแลและแนะนำขั้นตอนการเข้าคลับให้คุณครับ ✨",
+          "size": "sm",
+          "weight": "bold",
+          "color": "#0F3D2E",
+          "wrap": true
+        },
+        {
+          "type": "text",
+          "text": "กดปุ่มด้านล่างหรือพิมพ์ข้อความทิ้งไว้ได้เลย แอดมินจะเข้ามาให้บริการและส่งรายละเอียดคลับให้ทันทีครับ 💬",
+          "size": "sm",
+          "color": "#334155",
+          "wrap": true,
+          "lineSpacing": "6px"
+        }
+      ]
+    },
+    "footer": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "button",
+          "style": "primary",
+          "color": "#0F3D2E",
+          "action": {
+            "type": "postback",
+            "label": "ให้แอดมินแนะนำเข้าคลับ",
+            "data": "action=contact_admin",
+            "displayText": "ขอวิธีเข้าคลับจากแอดมินครับ"
+          }
+        }
+      ]
+    }
+  }
+}

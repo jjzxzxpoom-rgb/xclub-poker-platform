@@ -1,0 +1,65 @@
+{
+  "size": {
+    "width": 2500,
+    "height": 1686
+  },
+  "selected": true,
+  "name": "VIP_TABLE_PRO_MAIN",
+  "chatBarText": "VIP TABLE PRO",
+  "areas": [
+    {
+      "bounds": { "x": 0, "y": 0, "width": 833, "height": 843 },
+      "action": {
+        "type": "postback",
+        "label": "เติมชิป",
+        "data": "action=deposit",
+        "displayText": "ต้องการเติมชิปครับ"
+      }
+    },
+    {
+      "bounds": { "x": 833, "y": 0, "width": 834, "height": 843 },
+      "action": {
+        "type": "postback",
+        "label": "ถอนชิป",
+        "data": "action=withdraw",
+        "displayText": "ต้องการถอนชิปครับ"
+      }
+    },
+    {
+      "bounds": { "x": 1667, "y": 0, "width": 833, "height": 843 },
+      "action": {
+        "type": "postback",
+        "label": "วิธีเข้าคลับ",
+        "data": "action=club_guide",
+        "displayText": "ขอวิธีเข้าคลับครับ"
+      }
+    },
+    {
+      "bounds": { "x": 0, "y": 843, "width": 833, "height": 843 },
+      "action": {
+        "type": "postback",
+        "label": "โปรโมชั่น",
+        "data": "action=promotion",
+        "displayText": "ดูโปรโมชั่นครับ"
+      }
+    },
+    {
+      "bounds": { "x": 833, "y": 843, "width": 834, "height": 843 },
+      "action": {
+        "type": "postback",
+        "label": "กติกา & เรทชิป",
+        "data": "action=rules",
+        "displayText": "ดูกติกาและเรทชิปครับ"
+      }
+    },
+    {
+      "bounds": { "x": 1667, "y": 843, "width": 833, "height": 843 },
+      "action": {
+        "type": "postback",
+        "label": "ติดต่อแอดมิน",
+        "data": "action=contact_admin",
+        "displayText": "ติดต่อแอดมินครับ"
+      }
+    }
+  ]
+}

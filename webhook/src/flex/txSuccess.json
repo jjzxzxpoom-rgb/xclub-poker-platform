@@ -1,0 +1,63 @@
+{
+  "type": "flex",
+  "altText": "✅ ทำรายการสำเร็จ - VIP TABLE - PRO",
+  "contents": {
+    "type": "bubble",
+    "size": "mega",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "backgroundColor": "#065F46",
+      "paddingAll": "20px",
+      "contents": [
+        {
+          "type": "text",
+          "text": "VIP TABLE - PRO",
+          "color": "#F5D77F",
+          "size": "xs",
+          "weight": "bold"
+        },
+        {
+          "type": "text",
+          "text": "✅ ทำรายการสำเร็จ",
+          "color": "#FFFFFF",
+          "size": "xl",
+          "weight": "bold",
+          "margin": "sm"
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "spacing": "sm",
+      "paddingAll": "20px",
+      "contents": [
+        {
+          "type": "box",
+          "layout": "baseline",
+          "contents": [
+            { "type": "text", "text": "ประเภท", "size": "sm", "color": "#64748B", "flex": 2 },
+            { "type": "text", "text": "{{TX_TYPE}}", "size": "sm", "weight": "bold", "color": "#111827", "flex": 4 }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": "baseline",
+          "contents": [
+            { "type": "text", "text": "User / ID", "size": "sm", "color": "#64748B", "flex": 2 },
+            { "type": "text", "text": "{{PLAYER_ID}}", "size": "sm", "weight": "bold", "color": "#111827", "flex": 4 }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": "baseline",
+          "contents": [
+            { "type": "text", "text": "จำนวน", "size": "sm", "color": "#64748B", "flex": 2 },
+            { "type": "text", "text": "{{AMOUNT}}", "size": "md", "weight": "bold", "color": "#059669", "flex": 4 }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "type": "flex",
+  "altText": "🎁 โปรโมชั่น & RB ทุกวันอังคาร - VIP TABLE - PRO",
+  "contents": {
+    "type": "bubble",
+    "size": "mega",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "backgroundColor": "#0B241C",
+      "paddingAll": "20px",
+      "contents": [
+        {
+          "type": "text",
+          "text": "VIP TABLE - PRO",
+          "color": "#F5D77F",
+          "size": "xs",
+          "weight": "bold"
+        },
+        {
+          "type": "text",
+          "text": "🎁 โปรโมชั่น & กิจกรรม",
+          "color": "#FFFFFF",
+          "size": "xl",
+          "weight": "bold",
+          "margin": "sm"
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "spacing": "md",
+      "paddingAll": "20px",
+      "contents": [
+        {
+          "type": "text",
+          "text": "✨ โปรโมชั่นเด่นประจำสัปดาห์",
+          "size": "md",
+          "weight": "bold",
+          "color": "#0F3D2E"
+        },
+        {
+          "type": "text",
+          "text": "• คืนยอด RB (Rake Back) ทุกวันอังคาร!\n• สิทธิพิเศษสำหรับสมาชิกใหม่และสมาชิกประจำ VIP\n• บริการดูแลด่วนพิเศษตลอด 24 ชม.",
+          "size": "sm",
+          "color": "#334155",
+          "wrap": true,
+          "lineSpacing": "6px"
+        },
+        {
+          "type": "text",
+          "text": "ทักแชทสอบถามเงื่อนไขกับแอดมินได้ตลอดเวลาครับ",
+          "size": "xs",
+          "color": "#64748B",
+          "wrap": true
+        }
+      ]
+    }
+  }
+}

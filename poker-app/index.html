@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>X-CLUB POKER — Full Club Suite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== LOBBY VIEW ==================== -->
+  <div id="lobby-view" class="view active">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo">♠️</span>
+        <div>
+          <div class="brand-title">X-CLUB POKER</div>
+          <div class="brand-sub">NLH · PLO4 · 6+ · AoF · MTT · สามกอง · ป๊อกเด้ง · OFC · Badugi · Big 2</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-vip-shortcut" class="vip-pill" title="VIP Store">
+          <span id="lobby-vip-badge">🥇</span>
+          <span id="lobby-diamonds">💎 1,200</span>
+        </button>
+        <button id="btn-sound-lobby" class="icon-btn" title="Toggle Sound">🔊</button>
+        <button id="btn-profile" class="profile-pill">
+          <span id="lobby-avatar">😎</span>
+          <span id="lobby-username">Player One</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="lobby-container">
+      <!-- Club Selector Strip -->
+      <section class="club-strip-section">
+        <div class="section-row">
+          <h2>My Clubs & Unions</h2>
+          <div class="btn-group">
+            <button id="btn-join-club" class="btn btn-secondary btn-sm">+ Join ID</button>
+            <button id="btn-create-club" class="btn btn-gold btn-sm">+ Create Club</button>
+          </div>
+        </div>
+        <div id="club-list" class="club-strip"></div>
+      </section>
+
+      <!-- Active Club Banner -->
+      <section id="active-club-card" class="club-banner">
+        <div class="club-banner-left">
+          <div id="club-badge" class="club-badge-lg">🏆</div>
+          <div>
+            <div class="club-title-row">
+              <h1 id="club-name">Bangkok Elite Club</h1>
+              <span id="club-id-tag" class="tag">ID: 888888</span>
+              <span id="club-union-tag" class="tag tag-union">Union</span>
+            </div>
+            <div id="club-owner" class="club-meta">Owner: You</div>
+          </div>
+        </div>
+        <div class="club-banner-right">
+          <div class="club-stats-strip">
+            <div class="wallet-box">
+              <span class="wallet-label">Your Chips</span>
+              <span id="club-user-chips" class="wallet-amount">50,000</span>
+            </div>
+            <div class="wallet-box">
+              <span class="wallet-label">Jackpot Pool</span>
+              <span id="club-jackpot" class="wallet-amount jackpot-text">18,450</span>
+            </div>
+            <div class="wallet-box">
+              <span class="wallet-label">Club Rake</span>
+              <span id="club-rake" class="wallet-amount rake-text">4,200</span>
+            </div>
+          </div>
+          <button id="btn-cashier" class="btn btn-gold">Manage Club</button>
+        </div>
+      </section>
+
+      <!-- Tables Section -->
+      <section class="tables-section">
+        <div class="section-row" style="flex-wrap: wrap; gap: 10px;">
+          <div class="filter-tabs" id="table-filter-tabs">
+            <button class="filter-tab active" data-filter="ALL">All</button>
+            <button class="filter-tab" data-filter="NLH">NLH</button>
+            <button class="filter-tab" data-filter="PLO4">PLO4</button>
+            <button class="filter-tab" data-filter="SHORT">6+</button>
+            <button class="filter-tab" data-filter="AOF">AoF</button>
+            <button class="filter-tab" data-filter="MTT">MTT</button>
+            <button class="filter-tab" data-filter="SAMGONG">สามกอง</button>
+            <button class="filter-tab" data-filter="POK_SAMGONG">ป๊อกเด้ง</button>
+            <button class="filter-tab" data-filter="OFC">OFC</button>
+            <button class="filter-tab" data-filter="BADUGI">Badugi</button>
+            <button class="filter-tab" data-filter="BIG2">Big 2</button>
+            <button class="filter-tab" data-filter="BOMB">Bomb Pot</button>
+          </div>
+          <button id="btn-create-table" class="btn btn-emerald btn-sm">+ Create Table</button>
+        </div>
+        <div id="table-grid" class="table-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== POKER TABLE VIEW ==================== -->
+  <div id="table-view" class="view">
+    <header class="table-topbar">
+      <div class="table-topbar-left">
+        <button id="btn-leave-table" class="btn btn-secondary btn-sm">← Leave</button>
+        <div class="table-info-pill">
+          <span id="table-variant-badge" class="variant-badge">NLH</span>
+          <span id="table-title-display">Table</span>
+          <span id="table-blinds-display" class="blinds-badge">5/10</span>
+        </div>
+        <span id="table-security-badges" class="security-badges"></span>
+      </div>
+      <div class="table-topbar-right">
+        <span id="table-jackpot-pill" class="jp-pill" title="กองกลาง Jackpot / เงินรางวัลทัวร์นาเมนต์">JP 0</span>
+        <span id="hand-num-display" class="hand-badge">#0</span>
+        <button id="btn-toggle-bomb" class="toggle-chip" title="เปิดโหมด Bomb Pot ตาถัดไป (ทุกคนลง 2BB แล้วเปิด Flop เลย)">Bomb</button>
+        <button id="btn-toggle-rit" class="toggle-chip" title="Run It Twice: เปิดบอร์ด 2 รอบเมื่อ All-In ก่อน River">2x</button>
+        <button id="btn-toggle-straddle" class="toggle-chip" title="Straddle 2x BB อัตโนมัติเมื่อได้คิว UTG">STR</button>
+        <button id="btn-rebuy" class="btn btn-gold btn-sm" title="เติมชิปเพิ่มเข้าโต๊ะ">+ Chips</button>
+        <button id="btn-history" class="icon-btn" title="ดูประวัติและเล่น Replay ย้อนหลัง">Log</button>
+        <button id="btn-sound-table" class="icon-btn" title="เปิด/ปิดเสียง">🔊</button>
+      </div>
+    </header>
+
+    <div class="table-stage">
+      <div class="poker-felt-wrapper">
+        <div class="poker-felt">
+          <div class="felt-rail-inner">
+            <div class="table-watermark" id="table-watermark">X-CLUB HOLD'EM</div>
+            <div id="pot-display" class="pot-pill">Pot: 0</div>
+            <div id="community-cards" class="community-cards"></div>
+            <div id="second-board" class="community-cards second-board hidden"></div>
+            <div id="table-banner" class="table-banner hidden"></div>
+            <button id="btn-rabbit-hunt" class="rabbit-btn hidden">Rabbit Hunt</button>
+          </div>
+        </div>
+        <div id="seats-layer" class="seats-layer"></div>
+      </div>
+    </div>
+
+    <footer class="table-footer">
+      <div class="footer-status-row">
+        <div id="hero-hand-badge" class="hero-hand-badge"></div>
+        <button id="btn-time-bank" class="timebank-btn hidden">+15s Bank (3)</button>
+      </div>
+      <div id="action-bar" class="action-bar hidden">
+        <div class="raise-controls" id="raise-controls">
+          <div class="quick-bets">
+            <button class="quick-btn" data-preset="min">Min</button>
+            <button class="quick-btn" data-preset="half">1/2 Pot</button>
+            <button class="quick-btn" data-preset="threeQuarter">3/4 Pot</button>
+            <button class="quick-btn" data-preset="pot">Pot</button>
+            <button class="quick-btn quick-allin" data-preset="allin" id="btn-preset-max">All-In</button>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="bet-slider" min="0" max="100" value="0" />
+            <span id="bet-amount-label" class="bet-amount-label">0</span>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button id="btn-fold" class="act-btn act-fold">Fold</button>
+          <button id="btn-check-call" class="act-btn act-call">Check</button>
+          <button id="btn-raise" class="act-btn act-raise">Raise</button>
+        </div>
+      </div>
+      <div id="waiting-turn-msg" class="waiting-turn-msg">Waiting for next hand...</div>
+    </footer>
+  </div>
+
+  <!-- ==================== SPECIALTY GAME VIEW ==================== -->
+  <div id="special-game-view" class="view"></div>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <!-- Buy-in Modal -->
+    <div id="modal-buyin" class="modal hidden">
+      <div class="modal-header">
+        <h3>Sit & Buy-In</h3>
+        <button class="modal-close" data-close="true">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="buyin-table-name" class="muted"></p>
+        <div id="buyin-table-rules" class="buyin-rules"></div>
+        <div class="buyin-balance">Available Club Chips: <strong id="buyin-available">0</strong></div>
+        <div class="slider-row" style="margin: 16px 0;">
+          <input type="range" id="buyin-slider" />
+          <span id="buyin-val" class="bet-amount-label">0</span>
+        </div>
+        <button id="btn-confirm-buyin" class="btn btn-gold btn-block">Sit Down & Play</button>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="modal-profile" class="modal hidden">
+      <div class="modal-header">
+        <h3>Edit Profile</h3>
+        <button class="modal-close" data-close="true">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Display Name</label>
+        <input id="input-username" type="text" class="input" maxlength="18" />
+        <label class="field-label" style="margin-top:12px;">Monogram</label>
+        <div id="avatar-picker" class="avatar-picker"></div>
+        <label class="field-label" style="margin-top:12px;">Badge Color</label>
+        <div id="avatar-color-picker" class="avatar-picker"></div>
+        <button id="btn-save-profile" class="btn btn-gold btn-block" style="margin-top:16px;">Save Profile</button>
+      </div>
+    </div>
+
+    <!-- Create Club Modal -->
+    <div id="modal-create-club" class="modal hidden">
+      <div class="modal-header">
+        <h3>Create New Club</h3>
+        <button class="modal-close" data-close="true">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Club Name</label>
+        <input id="input-club-name" type="text" class="input" placeholder="e.g. Siam Royal Club" maxlength="28" />
+        <button id="btn-confirm-create-club" class="btn btn-gold btn-block" style="margin-top:16px;">Create Club</button>
+      </div>
+    </div>
+
+    <!-- Join Club Modal -->
+    <div id="modal-join-club" class="modal hidden">
+      <div class="modal-header">
+        <h3>Join Club by ID</h3>
+        <button class="modal-close" data-close="true">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">6-Digit Club ID</label>
+        <input id="input-join-club-id" type="text" class="input" placeholder="e.g. 123456" maxlength="10" />
+        <label class="field-label" style="margin-top:12px;">Agent / Referral ID (Optional)</label>
+        <input id="input-join-ref-id" type="text" class="input" placeholder="e.g. AG-8801" maxlength="12" />
+        <button id="btn-confirm-join-club" class="btn btn-gold btn-block" style="margin-top:16px;">Join Club</button>
+      </div>
+    </div>
+
+    <!-- Create Table Modal -->
+    <div id="modal-create-table" class="modal hidden">
+      <div class="modal-header">
+        <h3>Create Poker Table</h3>
+        <button class="modal-close" data-close="true">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Table Name</label>
+        <input id="input-table-name" type="text" class="input" placeholder="e.g. Late Night PLO4" maxlength="26" />
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label">Game Type</label>
+            <select id="select-variant" class="input">
+              <option value="NLH">NLH (Hold'em)</option>
+              <option value="PLO4">PLO4 (Omaha 4-Card)</option>
+              <option value="SHORT">6+ Short Deck</option>
+              <option value="AOF">AoF (All-in or Fold)</option>
+              <option value="MTT">MTT (Tournament)</option>
+              <option value="SAMGONG">สามกอง (13-Card)</option>
+              <option value="POK_SAMGONG">สามกองป๊อกเด้ง</option>
+              <option value="OFC">OFC Pineapple</option>
+              <option value="BADUGI">Badugi Lowball</option>
+              <option value="BIG2">Big 2 (ไพ่ใหญ่สอง)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Max Seats</label>
+            <select id="select-seats" class="input">
+              <option value="6">6-Max</option>
+              <option value="9">9-Max</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2" style="margin-top:10px;">
+          <div>
+            <label class="field-label">Blinds (SB / BB)</label>
+            <select id="select-blinds" class="input">
+              <option value="5,10">5 / 10</option>
+              <option value="10,20">10 / 20</option>
+              <option value="25,50">25 / 50</option>
+              <option value="50,100">50 / 100</option>
+              <option value="100,200">100 / 200</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Rake %</label>
+            <select id="select-rake" class="input">
+              <option value="3">3% (Cap 3 BB)</option>
+              <option value="5" selected>5% (Cap 3 BB)</option>
+              <option value="0">0% (Home Game)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2" style="margin-top:10px;">
+          <div>
+            <label class="field-label">Rake Collection Mode</label>
+            <select id="select-rake-mode" class="input">
+              <option value="per_hand">Per-Hand (เก็บรายตา)</option>
+              <option value="per_session">Per-Session (เก็บทุก 20 ตา)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Session Length</label>
+            <select id="select-session-hands" class="input">
+              <option value="20" selected>20 Hands / Session</option>
+              <option value="30">30 Hands / Session</option>
+            </select>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="chk-bombpot" /> Bomb Pot Mode</label>
+          <label><input type="checkbox" id="chk-gps" checked /> GPS Restrict</label>
+          <label><input type="checkbox" id="chk-ip" checked /> IP Restrict</label>
+        </div>
+        <button id="btn-confirm-create-table" class="btn btn-emerald btn-block" style="margin-top:16px;">Create Table</button>
+      </div>
+    </div>
+
+    <!-- Cashier / Members / VIP Store Modal -->
+    <div id="modal-cashier" class="modal modal-lg hidden">
+      <div class="modal-header">
+        <h3>Club Management Console</h3>
+        <button class="modal-close" data-close="true">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="tab-cashier">Cashier</button>
+        <button class="modal-tab" data-tab="tab-members">Members & Report</button>
+        <button class="modal-tab" data-tab="tab-vip">VIP Pass</button>
+      </div>
+      <div class="modal-body">
+        <!-- Tab: Cashier -->
+        <div id="tab-cashier" class="tab-panel">
+          <div class="cashier-summary">
+            <div>Your Chips: <strong id="cashier-your-chips">0</strong></div>
+            <div>Club Bank: <strong id="cashier-bank">0</strong></div>
+          </div>
+          <div class="cashier-form">
+            <select id="cashier-target" class="input"></select>
+            <input id="cashier-amount" type="number" class="input" value="10000" min="100" step="100" />
+            <button id="btn-cashier-send" class="btn btn-emerald btn-sm">Send +</button>
+            <button id="btn-cashier-claim" class="btn btn-secondary btn-sm">Claim -</button>
+          </div>
+          <h4 style="margin: 14px 0 8px;">Recent Transactions</h4>
+          <div id="cashier-tx-list" class="tx-list"></div>
+        </div>
+
+        <!-- Tab: Members & Report -->
+        <div id="tab-members" class="tab-panel hidden">
+          <div class="cashier-summary">
+            <span>Referral ID: <strong id="rep-ref-id">AG-8801</strong></span>
+            <button id="btn-export-report" class="btn btn-gold btn-sm">Copy CSV Report</button>
+          </div>
+          <div id="members-list" class="tx-list"></div>
+        </div>
+
+        <!-- Tab: VIP Store -->
+        <div id="tab-vip" class="tab-panel hidden">
+          <div class="cashier-summary">
+            <span>Current VIP: <strong id="vip-current-tier">Gold</strong></span>
+            <span>Points: <strong id="vip-diamond-bal">1,200 pts</strong></span>
+            <button id="btn-free-diamonds" class="btn btn-emerald btn-sm">+500 Free pts</button>
+          </div>
+          <div id="vip-grid" class="vip-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hand History & Replay Modal -->
+    <div id="modal-history" class="modal modal-lg hidden">
+      <div class="modal-header">
+        <h3>Hand History & Replay</h3>
+        <button class="modal-close" data-close="true">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="replay-panel" class="replay-panel hidden">
+          <div class="replay-top">
+            <strong id="replay-title">Hand #1</strong>
+            <button id="btn-replay-close" class="btn btn-secondary btn-sm">Back to List</button>
+          </div>
+          <div id="replay-stage" class="replay-stage">
+            <div class="replay-pot" id="replay-pot">Pot 0</div>
+            <div class="replay-board" id="replay-board"></div>
+            <div class="replay-label" id="replay-label">—</div>
+            <div class="replay-seats" id="replay-seats"></div>
+          </div>
+          <div class="replay-controls">
+            <button id="btn-replay-prev" class="btn btn-secondary btn-sm">Prev</button>
+            <button id="btn-replay-play" class="btn btn-gold btn-sm">Play</button>
+            <button id="btn-replay-next" class="btn btn-secondary btn-sm">Next</button>
+            <span id="replay-step-label" class="muted">1 / 1</span>
+          </div>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/evaluator.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/chinese-games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "type": "flex",
+  "altText": "💎 ขั้นตอนการเติมชิป VIP TABLE - PRO",
+  "contents": {
+    "type": "bubble",
+    "size": "mega",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "backgroundColor": "#0B241C",
+      "paddingAll": "20px",
+      "contents": [
+        {
+          "type": "text",
+          "text": "VIP TABLE - PRO",
+          "color": "#F5D77F",
+          "size": "xs",
+          "weight": "bold"
+        },
+        {
+          "type": "text",
+          "text": "💎 ขั้นตอนการเติมชิป",
+          "color": "#FFFFFF",
+          "size": "xl",
+          "weight": "bold",
+          "margin": "sm"
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "spacing": "md",
+      "paddingAll": "20px",
+      "contents": [
+        {
+          "type": "text",
+          "text": "กรุณาพิมพ์ข้อมูล 2 อย่างนี้ส่งกลับมาในแชท:",
+          "size": "sm",
+          "weight": "bold",
+          "color": "#1F2937",
+          "wrap": true
+        },
+        {
+          "type": "box",
+          "layout": "vertical",
+          "backgroundColor": "#F8FAFC",
+          "cornerRadius": "md",
+          "paddingAll": "14px",
+          "spacing": "sm",
+          "contents": [
+            {
+              "type": "text",
+              "text": "1. User / ID ในเกม:",
+              "size": "sm",
+              "color": "#334155"
+            },
+            {
+              "type": "text",
+              "text": "2. ยอดที่ต้องการเติม:",
+              "size": "sm",
+              "color": "#334155"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "⚠️ เพื่อความปลอดภัย กรุณาขอเลขบัญชีใหม่จากแอดมินทุกครั้งก่อนโอนนะครับ",
+          "size": "xs",
+          "color": "#B45309",
+          "wrap": true
+        }
+      ]
+    },
+    "footer": {
+      "type": "box",
+      "layout": "vertical",
+      "spacing": "sm",
+      "contents": [
+        {
+          "type": "button",
+          "style": "primary",
+          "color": "#0F3D2E",
+          "action": {
+            "type": "postback",
+            "label": "เรียกแอดมินส่งเลขบัญชี",
+            "data": "action=contact_admin",
+            "displayText": "ขอเลขบัญชีสำหรับเติมชิปครับ"
+          }
+        }
+      ]
+    }
+  }
+}

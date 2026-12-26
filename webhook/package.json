@@ -1,0 +1,15 @@
+{
+  "name": "vip-table-pro-lineoa-webhook",
+  "version": "1.0.0",
+  "description": "LINE OA Webhook server for VIP TABLE - PRO (Deposit/Withdraw chip service & Human Handover)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

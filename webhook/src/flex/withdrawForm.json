@@ -1,0 +1,82 @@
+{
+  "type": "flex",
+  "altText": "💸 ขั้นตอนการถอนชิป VIP TABLE - PRO",
+  "contents": {
+    "type": "bubble",
+    "size": "mega",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "backgroundColor": "#0B241C",
+      "paddingAll": "20px",
+      "contents": [
+        {
+          "type": "text",
+          "text": "VIP TABLE - PRO",
+          "color": "#F5D77F",
+          "size": "xs",
+          "weight": "bold"
+        },
+        {
+          "type": "text",
+          "text": "💸 แจ้งถอนชิป",
+          "color": "#FFFFFF",
+          "size": "xl",
+          "weight": "bold",
+          "margin": "sm"
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "spacing": "md",
+      "paddingAll": "20px",
+      "contents": [
+        {
+          "type": "text",
+          "text": "กรุณาส่งข้อมูลให้แอดมินตรวจสอบตามรูปแบบนี้:",
+          "size": "sm",
+          "weight": "bold",
+          "color": "#1F2937",
+          "wrap": true
+        },
+        {
+          "type": "box",
+          "layout": "vertical",
+          "backgroundColor": "#F8FAFC",
+          "cornerRadius": "md",
+          "paddingAll": "14px",
+          "spacing": "sm",
+          "contents": [
+            {
+              "type": "text",
+              "text": "1. User / ID ในเกม:",
+              "size": "sm",
+              "color": "#334155"
+            },
+            {
+              "type": "text",
+              "text": "2. จำนวนชิปที่ต้องการถอน:",
+              "size": "sm",
+              "color": "#334155"
+            },
+            {
+              "type": "text",
+              "text": "3. ธนาคาร + เลขบัญชี + ชื่อบัญชี:",
+              "size": "sm",
+              "color": "#334155"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "🔒 ชื่อบัญชีรับเงินต้องตรงกับบัญชีที่ผูกไว้เท่านั้น",
+          "size": "xs",
+          "color": "#047857",
+          "wrap": true
+        }
+      ]
+    }
+  }
+}

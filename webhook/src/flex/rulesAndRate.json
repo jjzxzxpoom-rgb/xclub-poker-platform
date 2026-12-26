@@ -1,0 +1,58 @@
+{
+  "type": "flex",
+  "altText": "📜 กติกา & เรทชิป (1 ชิป = 1 บาท ทุกคลับ) - VIP TABLE - PRO",
+  "contents": {
+    "type": "bubble",
+    "size": "mega",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "backgroundColor": "#0B241C",
+      "paddingAll": "20px",
+      "contents": [
+        {
+          "type": "text",
+          "text": "VIP TABLE - PRO",
+          "color": "#F5D77F",
+          "size": "xs",
+          "weight": "bold"
+        },
+        {
+          "type": "text",
+          "text": "📜 กติกา & เรทชิป",
+          "color": "#FFFFFF",
+          "size": "xl",
+          "weight": "bold",
+          "margin": "sm"
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "spacing": "md",
+      "paddingAll": "20px",
+      "contents": [
+        {
+          "type": "box",
+          "layout": "baseline",
+          "contents": [
+            { "type": "text", "text": "เรทชิป:", "size": "sm", "color": "#64748B", "flex": 2 },
+            { "type": "text", "text": "1 ชิป = 1 บาท (ทุกคลับ)", "size": "md", "weight": "bold", "color": "#0F3D2E", "flex": 5 }
+          ]
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "text",
+          "text": "• บริการเติม-ถอนชิป ตลอด 24 ชั่วโมง\n• เติมชิปกรุณาส่งสลิปที่มี QR Code ชัดเจนทุกครั้ง\n• ถอนชิปต้องใช้บัญชีที่ผูกไว้ตรงกับชื่อผู้โอนเท่านั้น\n• ห้ามใช้โปรแกรมช่วยเล่นหรือรวมกลุ่มเอาเปรียบผู้เล่นอื่น หากตรวจพบขอสงวนสิทธิ์ระงับบัญชีทันที",
+          "size": "sm",
+          "color": "#334155",
+          "wrap": true,
+          "lineSpacing": "6px"
+        }
+      ]
+    }
+  }
+}
